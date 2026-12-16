@@ -42,13 +42,8 @@ Gem::Specification.new do |s|
     'bug_tracker_uri' => 'https://github.com/StatusCakeDev/statuscake-rb/issues',
   }
 
-  # There are no runtime dependencies, requests are sent with Net::HTTP.
-
-  s.add_development_dependency 'rake', '~> 13.0'
-  s.add_development_dependency 'rspec', '~> 3.13'
-  s.add_development_dependency 'rubocop', '~> 1.72'
-  s.add_development_dependency 'rubocop-rake', '~> 0.7'
-  s.add_development_dependency 'rubocop-rspec', '~> 3.5'
+  s.add_dependency 'base64', '~> 0.3.0'
+  s.add_dependency 'logger', '~> 1.7.0'
 
   s.files = [
     'README.md',
