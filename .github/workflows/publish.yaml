@@ -6,7 +6,6 @@ on:
     - published
 permissions:
   contents: read
-  id-token: write
 jobs:
   build:
     name: Build gem
@@ -20,6 +19,9 @@ jobs:
       uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
       with:
         ruby-version: "3.4"
+        # Never use caching in release builds. This also skips the automatic
+        # `bundle install`, so it is run explicitly below.
+        bundler-cache: false
     - name: Install dependencies
       run: bundle install
     - name: Build gem
@@ -37,6 +39,8 @@ jobs:
     # Must match the environment configured for the trusted publisher on
     # rubygems.org, if one is set there.
     environment: rubygems
+    permissions:
+      id-token: write
     steps:
     - name: Setup Ruby
       uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
